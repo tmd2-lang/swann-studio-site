@@ -1,0 +1,118 @@
+/* ============================================================
+   SWANN COMPANY · Colours & Type
+   Web design for med spas & skin clinics
+   ------------------------------------------------------------
+   Fonts are Google Fonts (Fraunces + Hanken Grotesk). Load the
+   line below in <head> before this file, or rely on the @import.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=Hanken+Grotesk:wght@400;500;600&display=swap');
+
+:root{
+  /* ---- Palette (raw) ---- */
+  --bone:#F5F0E8;   /* primary surface & paper      */
+  --mist:#E2D9CB;   /* secondary surfaces           */
+  --stone:#B8AC9C;  /* hairlines & captions         */
+  --lake:#27514C;   /* the single accent · CTAs     */
+  --ink:#232020;    /* headlines & body text        */
+
+  /* Tints derived from the core five (use sparingly) */
+  --lake-12:rgba(39,81,76,.08);
+  --lake-25:rgba(39,81,76,.25);
+  --stone-45:rgba(184,172,156,.45);
+  --stone-35:rgba(184,172,156,.35);
+  --bone-72:rgba(245,240,232,.72);
+  --bone-55:rgba(245,240,232,.55);
+  --clay:#9A4A3A;   /* error / "don't" only, never decorative */
+
+  /* ---- Semantic colour ---- */
+  --surface:var(--bone);
+  --surface-2:var(--mist);
+  --fg1:var(--ink);                 /* primary text            */
+  --fg2:#3A352F;                    /* body copy               */
+  --fg3:#6B645B;                    /* muted / secondary       */
+  --fg-caption:var(--stone);        /* captions, labels        */
+  --hairline:var(--stone-45);
+  --accent:var(--lake);
+  --accent-ink:var(--bone);         /* text on accent          */
+
+  /* ---- Type families ---- */
+  --serif:'Fraunces',Georgia,'Times New Roman',serif; /* @kind font */
+  --sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif; /* @kind font */
+
+  /* ---- Type scale (clamped, fluid) ---- */
+  --fs-display:clamp(48px,8vw,108px); /* @kind font */
+  --fs-h1:clamp(38px,5vw,60px); /* @kind font */
+  --fs-h2:clamp(28px,3.4vw,34px); /* @kind font */
+  --fs-h3:21px;
+  --fs-lead:21px;     /* serif intro paragraphs       */
+  --fs-body:16px;
+  --fs-small:14px;
+  --fs-label:11px;
+
+  /* ---- Rhythm ---- */
+  --lh-tight:1.05; /* @kind other */
+  --lh-head:1.1; /* @kind other */
+  --lh-body:1.7; /* @kind other */
+  --track-display:-.02em;
+  --track-label:.32em;
+
+  /* ---- Spacing scale ---- */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:18px;
+  --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
+  --sp-9:88px; --sp-10:128px;
+
+  /* ---- Radii ---- */
+  --r-sm:10px; --r-md:14px; --r-lg:20px; --r-pill:999px;
+
+  /* ---- Elevation (soft, warm-tinted, never pure black) ---- */
+  --shadow-sm:0 1px 2px rgba(35,32,32,.05);
+  --shadow-md:0 8px 24px rgba(35,32,32,.08);
+  --shadow-lg:0 18px 50px rgba(35,32,32,.12);
+
+  /* ---- Motion ---- */
+  --ease:cubic-bezier(.2,.7,.2,1); /* @kind other */
+  --dur:.45s; /* @kind other */
+}
+
+/* ============================================================
+   SEMANTIC TEXT STYLES · apply directly or copy values
+   ============================================================ */
+.swann-display{
+  font-family:var(--serif); font-weight:300;
+  font-size:var(--fs-display); line-height:var(--lh-tight);
+  letter-spacing:var(--track-display); color:var(--fg1);
+}
+.swann-h1{
+  font-family:var(--serif); font-weight:300;
+  font-size:var(--fs-h1); line-height:var(--lh-head);
+  letter-spacing:-.01em; color:var(--fg1);
+}
+.swann-h2{
+  font-family:var(--serif); font-weight:300;
+  font-size:var(--fs-h2); line-height:var(--lh-head);
+  letter-spacing:-.01em; color:var(--fg1);
+}
+.swann-h3{
+  font-family:var(--serif); font-weight:400;
+  font-size:var(--fs-h3); line-height:1.25; color:var(--fg1);
+}
+.swann-lead{
+  font-family:var(--serif); font-weight:300;
+  font-size:var(--fs-lead); line-height:1.55; color:var(--fg2);
+}
+.swann-serif-italic{
+  font-family:var(--serif); font-style:italic; font-weight:300;
+}
+.swann-body{
+  font-family:var(--sans); font-weight:400;
+  font-size:var(--fs-body); line-height:var(--lh-body); color:var(--fg2);
+}
+.swann-small{
+  font-family:var(--sans); font-size:var(--fs-small);
+  line-height:1.55; color:var(--fg3);
+}
+.swann-label{
+  font-family:var(--sans); font-weight:500;
+  font-size:var(--fs-label); letter-spacing:var(--track-label);
+  text-transform:uppercase; color:var(--fg-caption);
+}

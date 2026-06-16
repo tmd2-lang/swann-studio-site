@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swann Company · Web design for med spas &amp; skin clinics</title>
+<meta name="description" content="Swann designs and builds websites for med spas and skin clinics. From browsers to booked.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css">
+<link rel="stylesheet" href="assets/colors_and_type.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bone);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;}
+  ::selection{background:var(--lake);color:var(--bone);}
+  @media (prefers-reduced-motion: no-preference){
+    .reveal.anim{opacity:0;transform:translateY(16px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards;}
+  }
+  @keyframes rise{to{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="ui.jsx"></script>
+<script type="text/babel" src="Nav.jsx"></script>
+<script type="text/babel" src="Hero.jsx"></script>
+<script type="text/babel" src="Leaks.jsx"></script>
+<script type="text/babel" src="Work.jsx"></script>
+<script type="text/babel" src="System.jsx"></script>
+<script type="text/babel" src="Process.jsx"></script>
+<script type="text/babel" src="Guarantee.jsx"></script>
+<script type="text/babel" src="Investment.jsx"></script>
+<script type="text/babel" src="Contact.jsx"></script>
+
+<script type="text/babel" data-presets="react">
+function App() {
+  const go = (id) => {
+    if (id === "top") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.offsetTop - 68, behavior: "smooth" });
+  };
+
+  React.useEffect(() => {
+    const io = new IntersectionObserver((es) => {
+      es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("anim"); io.unobserve(e.target); } });
+    }, { threshold: 0.06 });
+    document.querySelectorAll("[data-reveal]").forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <React.Fragment>
+      <Nav onNavigate={go} />
+      <main data-screen-label="Swann Combined Site">
+        <Hero onNavigate={go} />
+        <div className="reveal" data-reveal><Leaks /></div>
+        <div className="reveal" data-reveal><Work id="work" /></div>
+        <div className="reveal" data-reveal><System id="system" /></div>
+        <div className="reveal" data-reveal><Process id="process" /></div>
+        <div className="reveal" data-reveal><Guarantee id="guarantee" /></div>
+        <div className="reveal" data-reveal><Investment id="investment" /></div>
+        <div className="reveal" data-reveal><Contact id="contact" /></div>
+      </main>
+      <Footer onNavigate={go} />
+    </React.Fragment>
+  );
+}
+
+(function mountWhenReady() {
+  const needed = ["Nav", "Hero", "Leaks", "Work", "System", "Process", "Guarantee", "Investment", "Contact", "Footer", "Container", "Button"];
+  if (needed.every(n => typeof window[n] === "function")) {
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  } else {
+    setTimeout(mountWhenReady, 30);
+  }
+})();
+</script>
+</body>
+</html>
